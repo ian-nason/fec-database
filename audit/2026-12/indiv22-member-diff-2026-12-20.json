@@ -1,0 +1,360 @@
+{
+ "check": "indiv22.zip member diff vs 2026-11-09 lock (bounded HTTP-Range central-directory read)",
+ "date": "2026-12-20",
+ "zip": {
+  "locked_bytes": 3595301849,
+  "current_bytes": 5218684224,
+  "current_etag": "\"94416bd38da9b588f096e6693f834c2f-623\"",
+  "current_last_modified": "Sun, 13 Dec 2026 18:50:33 GMT",
+  "ranged_bytes_transferred": 266218
+ },
+ "root_member": {
+  "locked": "truncated: 23,747,535 physical records with a partial last record (lock corrections section)",
+  "current_uncompressed_bytes": 12076605524,
+  "current_crc32": "3ad5a174",
+  "note": "The official root member appears repaired/regenerated; the published release never relied on it (date shards reproduced the complete baseline)."
+ },
+ "date_shards": {
+  "count": 34,
+  "size_equal": 31,
+  "size_changed": [
+   {
+    "member": "by_date/itcont_2022_20221108_20221120.txt",
+    "locked_bytes": 376890052,
+    "current_bytes": 376890020,
+    "bytes_delta": -32,
+    "locked_crc32": "dd6dd9be",
+    "current_crc32": "1890278a",
+    "crc_equal": false
+   },
+   {
+    "member": "by_date/itcont_2022_20221121_20221208.txt",
+    "locked_bytes": 370726539,
+    "current_bytes": 370726525,
+    "bytes_delta": -14,
+    "locked_crc32": "611f9f23",
+    "current_crc32": "9f4a6f61",
+    "crc_equal": false
+   },
+   {
+    "member": "by_date/itcont_2022_invalid_dates.txt",
+    "locked_bytes": 979,
+    "current_bytes": 971,
+    "bytes_delta": -8,
+    "locked_crc32": "0de5f607",
+    "current_crc32": "f48eb7f8",
+    "crc_equal": false
+   }
+  ],
+  "crc_equal": 0,
+  "note": "0/34 CRC32s match the lock even where sizes are identical, consistent with server-side regeneration (e.g. row reordering). CRC inequality therefore does not by itself prove typed-content change; the three size deltas do prove byte-level content change in those shards."
+ },
+ "members": [
+  {
+   "member": "by_date/itcont_2022_20000725_20210220.txt",
+   "locked_bytes": 372160182,
+   "current_bytes": 372160182,
+   "bytes_delta": 0,
+   "locked_crc32": "eb52fbf8",
+   "current_crc32": "027dc66f",
+   "crc_equal": false
+  },
+  {
+   "member": "by_date/itcont_2022_20210221_20210408.txt",
+   "locked_bytes": 383415909,
+   "current_bytes": 383415909,
+   "bytes_delta": 0,
+   "locked_crc32": "bfb08009",
+   "current_crc32": "e5732df0",
+   "crc_equal": false
+  },
+  {
+   "member": "by_date/itcont_2022_20210409_20210520.txt",
+   "locked_bytes": 375121100,
+   "current_bytes": 375121100,
+   "bytes_delta": 0,
+   "locked_crc32": "c78d33b0",
+   "current_crc32": "23175aef",
+   "crc_equal": false
+  },
+  {
+   "member": "by_date/itcont_2022_20210521_20210625.txt",
+   "locked_bytes": 370381721,
+   "current_bytes": 370381721,
+   "bytes_delta": 0,
+   "locked_crc32": "a937b606",
+   "current_crc32": "d759449a",
+   "crc_equal": false
+  },
+  {
+   "member": "by_date/itcont_2022_20210626_20210722.txt",
+   "locked_bytes": 379315580,
+   "current_bytes": 379315580,
+   "bytes_delta": 0,
+   "locked_crc32": "ff8ce3c1",
+   "current_crc32": "09a44969",
+   "crc_equal": false
+  },
+  {
+   "member": "by_date/itcont_2022_20210723_20210815.txt",
+   "locked_bytes": 379809675,
+   "current_bytes": 379809675,
+   "bytes_delta": 0,
+   "locked_crc32": "3c1c7aa5",
+   "current_crc32": "52c7fed2",
+   "crc_equal": false
+  },
+  {
+   "member": "by_date/itcont_2022_20210816_20210906.txt",
+   "locked_bytes": 370191824,
+   "current_bytes": 370191824,
+   "bytes_delta": 0,
+   "locked_crc32": "c0a85941",
+   "current_crc32": "b1075e8c",
+   "crc_equal": false
+  },
+  {
+   "member": "by_date/itcont_2022_20210907_20210928.txt",
+   "locked_bytes": 372042376,
+   "current_bytes": 372042376,
+   "bytes_delta": 0,
+   "locked_crc32": "633fb2e4",
+   "current_crc32": "215da1b9",
+   "crc_equal": false
+  },
+  {
+   "member": "by_date/itcont_2022_20210929_20211017.txt",
+   "locked_bytes": 362442433,
+   "current_bytes": 362442433,
+   "bytes_delta": 0,
+   "locked_crc32": "42ddce3f",
+   "current_crc32": "f5cc5a11",
+   "crc_equal": false
+  },
+  {
+   "member": "by_date/itcont_2022_20211018_20211104.txt",
+   "locked_bytes": 374613589,
+   "current_bytes": 374613589,
+   "bytes_delta": 0,
+   "locked_crc32": "f871482c",
+   "current_crc32": "c0524e87",
+   "crc_equal": false
+  },
+  {
+   "member": "by_date/itcont_2022_20211105_20211124.txt",
+   "locked_bytes": 363873019,
+   "current_bytes": 363873019,
+   "bytes_delta": 0,
+   "locked_crc32": "f5037083",
+   "current_crc32": "0dbe4acb",
+   "crc_equal": false
+  },
+  {
+   "member": "by_date/itcont_2022_20211125_20211213.txt",
+   "locked_bytes": 360251419,
+   "current_bytes": 360251419,
+   "bytes_delta": 0,
+   "locked_crc32": "a494eead",
+   "current_crc32": "8eb1eec2",
+   "crc_equal": false
+  },
+  {
+   "member": "by_date/itcont_2022_20211214_20220103.txt",
+   "locked_bytes": 373097342,
+   "current_bytes": 373097342,
+   "bytes_delta": 0,
+   "locked_crc32": "405f31c2",
+   "current_crc32": "72f753fa",
+   "crc_equal": false
+  },
+  {
+   "member": "by_date/itcont_2022_20220103_20220216.txt",
+   "locked_bytes": 356568087,
+   "current_bytes": 356568087,
+   "bytes_delta": 0,
+   "locked_crc32": "9d2e1c22",
+   "current_crc32": "bff0eaf6",
+   "crc_equal": false
+  },
+  {
+   "member": "by_date/itcont_2022_20220217_20220319.txt",
+   "locked_bytes": 360584798,
+   "current_bytes": 360584798,
+   "bytes_delta": 0,
+   "locked_crc32": "f78cc747",
+   "current_crc32": "a4bc1baf",
+   "crc_equal": false
+  },
+  {
+   "member": "by_date/itcont_2022_20220320_20220418.txt",
+   "locked_bytes": 367264167,
+   "current_bytes": 367264167,
+   "bytes_delta": 0,
+   "locked_crc32": "988d8e52",
+   "current_crc32": "2a79ffc5",
+   "crc_equal": false
+  },
+  {
+   "member": "by_date/itcont_2022_20220419_20220512.txt",
+   "locked_bytes": 359547330,
+   "current_bytes": 359547330,
+   "bytes_delta": 0,
+   "locked_crc32": "a1d3881e",
+   "current_crc32": "e4686c0e",
+   "crc_equal": false
+  },
+  {
+   "member": "by_date/itcont_2022_20220513_20220604.txt",
+   "locked_bytes": 365884956,
+   "current_bytes": 365884956,
+   "bytes_delta": 0,
+   "locked_crc32": "d8eefb54",
+   "current_crc32": "4db4b6d8",
+   "crc_equal": false
+  },
+  {
+   "member": "by_date/itcont_2022_20220605_20220626.txt",
+   "locked_bytes": 361273673,
+   "current_bytes": 361273673,
+   "bytes_delta": 0,
+   "locked_crc32": "a2cc74b4",
+   "current_crc32": "02a80df3",
+   "crc_equal": false
+  },
+  {
+   "member": "by_date/itcont_2022_20220627_20220715.txt",
+   "locked_bytes": 363923829,
+   "current_bytes": 363923829,
+   "bytes_delta": 0,
+   "locked_crc32": "32cd28af",
+   "current_crc32": "da17892c",
+   "crc_equal": false
+  },
+  {
+   "member": "by_date/itcont_2022_20220716_20220803.txt",
+   "locked_bytes": 376792198,
+   "current_bytes": 376792198,
+   "bytes_delta": 0,
+   "locked_crc32": "f5e2484b",
+   "current_crc32": "b3ca38e1",
+   "crc_equal": false
+  },
+  {
+   "member": "by_date/itcont_2022_20220804_20220819.txt",
+   "locked_bytes": 360196359,
+   "current_bytes": 360196359,
+   "bytes_delta": 0,
+   "locked_crc32": "f71744d6",
+   "current_crc32": "dfd51184",
+   "crc_equal": false
+  },
+  {
+   "member": "by_date/itcont_2022_20220820_20220902.txt",
+   "locked_bytes": 376194142,
+   "current_bytes": 376194142,
+   "bytes_delta": 0,
+   "locked_crc32": "07430218",
+   "current_crc32": "7c171e9e",
+   "crc_equal": false
+  },
+  {
+   "member": "by_date/itcont_2022_20220903_20220915.txt",
+   "locked_bytes": 351690670,
+   "current_bytes": 351690670,
+   "bytes_delta": 0,
+   "locked_crc32": "ca61760f",
+   "current_crc32": "c146de39",
+   "crc_equal": false
+  },
+  {
+   "member": "by_date/itcont_2022_20220916_20220927.txt",
+   "locked_bytes": 346612265,
+   "current_bytes": 346612265,
+   "bytes_delta": 0,
+   "locked_crc32": "452f0412",
+   "current_crc32": "8b723436",
+   "crc_equal": false
+  },
+  {
+   "member": "by_date/itcont_2022_20220928_20221006.txt",
+   "locked_bytes": 348984589,
+   "current_bytes": 348984589,
+   "bytes_delta": 0,
+   "locked_crc32": "3fc45f96",
+   "current_crc32": "18578fc6",
+   "crc_equal": false
+  },
+  {
+   "member": "by_date/itcont_2022_20221007_20221016.txt",
+   "locked_bytes": 373571011,
+   "current_bytes": 373571011,
+   "bytes_delta": 0,
+   "locked_crc32": "9b249e2a",
+   "current_crc32": "55f8513d",
+   "crc_equal": false
+  },
+  {
+   "member": "by_date/itcont_2022_20221017_20221024.txt",
+   "locked_bytes": 362564551,
+   "current_bytes": 362564551,
+   "bytes_delta": 0,
+   "locked_crc32": "c0d866f8",
+   "current_crc32": "ee87f2b0",
+   "crc_equal": false
+  },
+  {
+   "member": "by_date/itcont_2022_20221025_20221031.txt",
+   "locked_bytes": 385994385,
+   "current_bytes": 385994385,
+   "bytes_delta": 0,
+   "locked_crc32": "073a65e9",
+   "current_crc32": "7e726ef5",
+   "crc_equal": false
+  },
+  {
+   "member": "by_date/itcont_2022_20221101_20221107.txt",
+   "locked_bytes": 382547404,
+   "current_bytes": 382547404,
+   "bytes_delta": 0,
+   "locked_crc32": "21838c45",
+   "current_crc32": "ba31df34",
+   "crc_equal": false
+  },
+  {
+   "member": "by_date/itcont_2022_20221108_20221120.txt",
+   "locked_bytes": 376890052,
+   "current_bytes": 376890020,
+   "bytes_delta": -32,
+   "locked_crc32": "dd6dd9be",
+   "current_crc32": "1890278a",
+   "crc_equal": false
+  },
+  {
+   "member": "by_date/itcont_2022_20221121_20221208.txt",
+   "locked_bytes": 370726539,
+   "current_bytes": 370726525,
+   "bytes_delta": -14,
+   "locked_crc32": "611f9f23",
+   "current_crc32": "9f4a6f61",
+   "crc_equal": false
+  },
+  {
+   "member": "by_date/itcont_2022_20221209_20311222.txt",
+   "locked_bytes": 292077425,
+   "current_bytes": 292077425,
+   "bytes_delta": 0,
+   "locked_crc32": "98345a3c",
+   "current_crc32": "531dbd66",
+   "crc_equal": false
+  },
+  {
+   "member": "by_date/itcont_2022_invalid_dates.txt",
+   "locked_bytes": 979,
+   "current_bytes": 971,
+   "bytes_delta": -8,
+   "locked_crc32": "0de5f607",
+   "current_crc32": "f48eb7f8",
+   "crc_equal": false
+  }
+ ]
+}

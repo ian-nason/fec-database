@@ -1,0 +1,51 @@
+[
+ {
+  "url": "https://www.fec.gov/files/bulk-downloads/data_dictionaries/ccl_header_file.csv",
+  "bytes": 79,
+  "sha256": "9de902716f8c5086fc91cc7b26b675c49916e43c742693df939278cb7d91c633",
+  "matches_lock": true,
+  "utc": "2026-12-20T18:25:46.706134+00:00"
+ },
+ {
+  "url": "https://www.fec.gov/files/bulk-downloads/data_dictionaries/cm_header_file.csv",
+  "bytes": 158,
+  "sha256": "9b5bfd7764a5e07871d4b0bf31d05f9589eda262d02956718b5d2c272e76ab83",
+  "matches_lock": true,
+  "utc": "2026-12-20T18:25:47.629670+00:00"
+ },
+ {
+  "url": "https://www.fec.gov/files/bulk-downloads/data_dictionaries/cn_header_file.csv",
+  "bytes": 180,
+  "sha256": "86fe00a87b53fb442608ff695a82f321f49e70718bc815a08a070a120412da0c",
+  "matches_lock": true,
+  "utc": "2026-12-20T18:25:48.217749+00:00"
+ },
+ {
+  "url": "https://www.fec.gov/files/bulk-downloads/data_dictionaries/indiv_header_file.csv",
+  "bytes": 204,
+  "sha256": "944a1f765c8b549f32b6d45aa6b1932f4fd182855cb07c88dabcf7bde8a2ca45",
+  "matches_lock": true,
+  "utc": "2026-12-20T18:25:49.088745+00:00"
+ },
+ {
+  "url": "https://www.fec.gov/files/bulk-downloads/data_dictionaries/oppexp_header_file.csv",
+  "bytes": 247,
+  "sha256": "7480956254f3034fda83dacd1099111df3586ded3f7acbf6253040867c318582",
+  "matches_lock": true,
+  "utc": "2026-12-20T18:25:49.908501+00:00"
+ },
+ {
+  "url": "https://www.fec.gov/files/bulk-downloads/data_dictionaries/oth_header_file.csv",
+  "bytes": 204,
+  "sha256": "944a1f765c8b549f32b6d45aa6b1932f4fd182855cb07c88dabcf7bde8a2ca45",
+  "matches_lock": true,
+  "utc": "2026-12-20T18:25:50.449943+00:00"
+ },
+ {
+  "url": "https://www.fec.gov/files/bulk-downloads/data_dictionaries/pas2_header_file.csv",
+  "bytes": 212,
+  "sha256": "9ce58b0576635ddb7ab849b306c133358612e08cefc4cc37483a5ef22205390a",
+  "matches_lock": true,
+  "utc": "2026-12-20T18:25:50.990253+00:00"
+ }
+]

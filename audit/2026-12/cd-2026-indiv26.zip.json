@@ -1,0 +1,198 @@
+{
+ "url": "https://www.fec.gov/files/bulk-downloads/2026/indiv26.zip",
+ "identity": {
+  "size": 2726375020,
+  "etag": "\"67dda6457418c7ca5dfa1d7b2a6c36f9-326\"",
+  "last_modified": "Sun, 13 Dec 2026 18:54:43 GMT"
+ },
+ "member_count": 23,
+ "central_directory_bytes": 2530,
+ "ranged_bytes_transferred": 264674,
+ "utc": "2026-12-20T18:23:40.606801+00:00",
+ "members": [
+  {
+   "member": "itcont.txt",
+   "uncompressed_bytes": 7387797095,
+   "compressed_bytes": 1363188125,
+   "crc32": "52ec3aab",
+   "dos_date": 23949,
+   "dos_time": 38402
+  },
+  {
+   "member": "by_date/itcont_2026_20000901_20250227.txt",
+   "uncompressed_bytes": 351180425,
+   "compressed_bytes": 62785502,
+   "crc32": "11887c01",
+   "dos_date": 23949,
+   "dos_time": 38274
+  },
+  {
+   "member": "by_date/itcont_2026_20250228_20250410.txt",
+   "uncompressed_bytes": 363842006,
+   "compressed_bytes": 66802839,
+   "crc32": "86256dd4",
+   "dos_date": 23949,
+   "dos_time": 38052
+  },
+  {
+   "member": "by_date/itcont_2026_20250411_20250522.txt",
+   "uncompressed_bytes": 365803055,
+   "compressed_bytes": 66963729,
+   "crc32": "9e07f3cb",
+   "dos_date": 23949,
+   "dos_time": 38083
+  },
+  {
+   "member": "by_date/itcont_2026_20250523_20250629.txt",
+   "uncompressed_bytes": 355935104,
+   "compressed_bytes": 65960150,
+   "crc32": "208d5bd6",
+   "dos_date": 23949,
+   "dos_time": 37990
+  },
+  {
+   "member": "by_date/itcont_2026_20250630_20250730.txt",
+   "uncompressed_bytes": 363580704,
+   "compressed_bytes": 68260715,
+   "crc32": "8786e5b9",
+   "dos_date": 23949,
+   "dos_time": 38189
+  },
+  {
+   "member": "by_date/itcont_2026_20250731_20250828.txt",
+   "uncompressed_bytes": 352254724,
+   "compressed_bytes": 66085222,
+   "crc32": "d07677aa",
+   "dos_date": 23949,
+   "dos_time": 37964
+  },
+  {
+   "member": "by_date/itcont_2026_20250829_20250925.txt",
+   "uncompressed_bytes": 354429004,
+   "compressed_bytes": 67388817,
+   "crc32": "f7fba554",
+   "dos_date": 23949,
+   "dos_time": 38108
+  },
+  {
+   "member": "by_date/itcont_2026_20250926_20251021.txt",
+   "uncompressed_bytes": 363786683,
+   "compressed_bytes": 69183451,
+   "crc32": "5b018232",
+   "dos_date": 23949,
+   "dos_time": 38300
+  },
+  {
+   "member": "by_date/itcont_2026_20251022_20251116.txt",
+   "uncompressed_bytes": 361501306,
+   "compressed_bytes": 67872365,
+   "crc32": "41358c06",
+   "dos_date": 23949,
+   "dos_time": 37848
+  },
+  {
+   "member": "by_date/itcont_2026_20251117_20251212.txt",
+   "uncompressed_bytes": 361974674,
+   "compressed_bytes": 68399682,
+   "crc32": "1c6a517d",
+   "dos_date": 23949,
+   "dos_time": 37878
+  },
+  {
+   "member": "by_date/itcont_2026_20251213_20260118.txt",
+   "uncompressed_bytes": 370471285,
+   "compressed_bytes": 69091517,
+   "crc32": "6b8d3f73",
+   "dos_date": 23949,
+   "dos_time": 38245
+  },
+  {
+   "member": "by_date/itcont_2026_20260119_20260306.txt",
+   "uncompressed_bytes": 367351120,
+   "compressed_bytes": 66857698,
+   "crc32": "8f410684",
+   "dos_date": 23949,
+   "dos_time": 37907
+  },
+  {
+   "member": "by_date/itcont_2026_20260306_20260413.txt",
+   "uncompressed_bytes": 368312731,
+   "compressed_bytes": 67735529,
+   "crc32": "8a582b99",
+   "dos_date": 23949,
+   "dos_time": 37937
+  },
+  {
+   "member": "by_date/itcont_2026_20260414_20260515.txt",
+   "uncompressed_bytes": 369896605,
+   "compressed_bytes": 67610593,
+   "crc32": "8605902d",
+   "dos_date": 23949,
+   "dos_time": 38162
+  },
+  {
+   "member": "by_date/itcont_2026_20260516_20260614.txt",
+   "uncompressed_bytes": 370200031,
+   "compressed_bytes": 67438754,
+   "crc32": "9d9e8710",
+   "dos_date": 23949,
+   "dos_time": 38135
+  },
+  {
+   "member": "by_date/itcont_2026_20260615_20260709.txt",
+   "uncompressed_bytes": 361009430,
+   "compressed_bytes": 65630535,
+   "crc32": "bf99bbf5",
+   "dos_date": 23949,
+   "dos_time": 37795
+  },
+  {
+   "member": "by_date/itcont_2026_20260710_20260802.txt",
+   "uncompressed_bytes": 366504866,
+   "compressed_bytes": 66572458,
+   "crc32": "523c2452",
+   "dos_date": 23949,
+   "dos_time": 37821
+  },
+  {
+   "member": "by_date/itcont_2026_20260803_20260826.txt",
+   "uncompressed_bytes": 368195839,
+   "compressed_bytes": 67168348,
+   "crc32": "68342602",
+   "dos_date": 23949,
+   "dos_time": 38328
+  },
+  {
+   "member": "by_date/itcont_2026_20260827_20260916.txt",
+   "uncompressed_bytes": 367812356,
+   "compressed_bytes": 67300016,
+   "crc32": "6f57e4af",
+   "dos_date": 23949,
+   "dos_time": 38219
+  },
+  {
+   "member": "by_date/itcont_2026_20260917_20261008.txt",
+   "uncompressed_bytes": 372975518,
+   "compressed_bytes": 68445106,
+   "crc32": "fe0bb850",
+   "dos_date": 23949,
+   "dos_time": 38021
+  },
+  {
+   "member": "by_date/itcont_2026_20261009_33120101.txt",
+   "uncompressed_bytes": 110718492,
+   "compressed_bytes": 19623809,
+   "crc32": "53b71fb6",
+   "dos_date": 23949,
+   "dos_time": 37768
+  },
+  {
+   "member": "by_date/itcont_2026_invalid_dates.txt",
+   "uncompressed_bytes": 61137,
+   "compressed_bytes": 5170,
+   "crc32": "a9e07db9",
+   "dos_date": 23949,
+   "dos_time": 37882
+  }
+ ]
+}

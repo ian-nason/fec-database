@@ -1,5 +1,32 @@
 # Changelog
 
+## 2026-12-20 — Source inventory check (no rebuild, nothing published)
+
+- Every URL locked by the published November 9 snapshot
+  (`releases/2026-11-09/source-lock.json`) was re-checked: HEAD identity for
+  all 127 locked URLs, bounded streamed-SHA-256 downloads for every 2026-cycle
+  file and every size-changed file under this run's 2 GiB cap, HTTP-Range
+  central-directory member inventories for the three over-cap `indiv` ZIPs,
+  parsed logical-record counts, and a DuckDB 1.5.5 typed-multiset fingerprint
+  where counts alone could not separate packaging from content.
+- All fec.gov bulk files now report rolling December 13/20 `Last-Modified`
+  dates; that header is not evidence of content change for these files.
+- Verdicts: 7 headers unchanged (SHA-256); 93 historical files byte-size
+  identical to the lock (probably unchanged); `oppexp22.zip` packaging-only
+  (ZIP bytes differ, full typed row multiset exactly equals the published
+  2022 partition); 16 partitions rows-changed — all ten 2026 partitions (e.g.
+  `oppexp26` +192,821 records, `oth26` +435,051, `pas226` +21,971) plus small
+  2022/2024 corrections (`pas222` +55, `pas224` +18, `oppexp24` +22,
+  `oth22` −2, `oth24` −32, `indiv22` 3 of 34 date shards changed and its
+  previously truncated root member is repaired); `indiv24.zip` changed with
+  content change likely but not member-provable (no locked member inventory).
+- A refresh of the changed 2022/2024/2026 partitions is warranted but was not
+  executed in this run: the three individual-contribution ZIPs
+  (5.22/4.24/2.73 GB) exceed the run's 2 GiB bounded-download cap, and a
+  partition rebuild additionally needs the 21.16 GiB published baseline plus a
+  comparable output artifact, exceeding the run's 25 GB disk budget. The
+  November 9 snapshot remains the current release. Evidence: `audit/2026-12/`.
+
 ## 2026-09-14 — Data refresh (FEC bulk files as of 2026-09-14)
 
 - Rebuilt from the FEC bulk downloads for all 12 cycles (2004-2026). Total
