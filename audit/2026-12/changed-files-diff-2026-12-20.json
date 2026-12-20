@@ -1,0 +1,506 @@
+[
+ {
+  "table": "candidate_committee_links",
+  "cycle": 2026,
+  "url": "https://www.fec.gov/files/bulk-downloads/2026/ccl26.zip",
+  "lock": {
+   "bytes": 90872,
+   "sha256": "8624ddda3b19d71640a940a2992aafbbd30212a8186aaf89367c13b008a552fb",
+   "final_rows": 8410,
+   "original_loader_rows": 8410,
+   "strict_source_rows": null
+  },
+  "download": {
+   "url": "https://www.fec.gov/files/bulk-downloads/2026/ccl26.zip",
+   "size": 91762,
+   "etag": "\"ad5cadafd79b67db7939245631e3e93e\"",
+   "last_modified": "Sun, 20 Dec 2026 06:39:39 GMT",
+   "sha256": "2666d16c13433b7aaccfaf23a2d965f7b3497af4a6c2ba0ae1992aa93604727a",
+   "downloaded_bytes": 91762,
+   "checked_utc": "2026-12-20T18:18:36.696241+00:00"
+  },
+  "sha256_matches_lock": false,
+  "members": [
+   {
+    "member": "ccl.txt",
+    "uncompressed_bytes": 348208,
+    "compressed_bytes": 91598,
+    "crc32": "0b9e0314"
+   }
+  ],
+  "parsed": {
+   "member": "ccl.txt",
+   "logical_records": 8493
+  },
+  "row_delta_vs_loader_rows": 83
+ },
+ {
+  "table": "candidates",
+  "cycle": 2026,
+  "url": "https://www.fec.gov/files/bulk-downloads/2026/cn26.zip",
+  "lock": {
+   "bytes": 313495,
+   "sha256": "3f8eff7dbee40773751515269df69b8a3f8c0042277d5a5d1cd2be10d73e3f92",
+   "final_rows": 8909,
+   "original_loader_rows": 8909,
+   "strict_source_rows": null
+  },
+  "download": {
+   "url": "https://www.fec.gov/files/bulk-downloads/2026/cn26.zip",
+   "size": 317718,
+   "etag": "\"295c435c7282b955ede754000dcd62be\"",
+   "last_modified": "Sun, 20 Dec 2026 06:39:30 GMT",
+   "sha256": "e5c7777a568d45b228b320dc78f538be2b4995609ce5e6241d1c678b37e69d89",
+   "downloaded_bytes": 317718,
+   "checked_utc": "2026-12-20T18:18:38.884810+00:00"
+  },
+  "sha256_matches_lock": false,
+  "members": [
+   {
+    "member": "cn.txt",
+    "uncompressed_bytes": 875945,
+    "compressed_bytes": 317556,
+    "crc32": "381ef067"
+   }
+  ],
+  "parsed": {
+   "member": "cn.txt",
+   "logical_records": 9030
+  },
+  "row_delta_vs_loader_rows": 121
+ },
+ {
+  "table": "committees",
+  "cycle": 2026,
+  "url": "https://www.fec.gov/files/bulk-downloads/2026/cm26.zip",
+  "lock": {
+   "bytes": 879745,
+   "sha256": "86e45d03cff79623f6a6f21bd3af9968726116dfdead70a9b43b1e7409052785",
+   "final_rows": 21031,
+   "original_loader_rows": 21031,
+   "strict_source_rows": null
+  },
+  "download": {
+   "url": "https://www.fec.gov/files/bulk-downloads/2026/cm26.zip",
+   "size": 888057,
+   "etag": "\"995e6b3fab8564248b02647a64e839a6\"",
+   "last_modified": "Sun, 20 Dec 2026 06:39:35 GMT",
+   "sha256": "069e1b67a1cc01406f7a78b13ddd82a55a7b11a7ea5e94ea6c2801693096d7ad",
+   "downloaded_bytes": 888057,
+   "checked_utc": "2026-12-20T18:18:41.085803+00:00"
+  },
+  "sha256_matches_lock": false,
+  "members": [
+   {
+    "member": "cm.txt",
+    "uncompressed_bytes": 2539601,
+    "compressed_bytes": 887895,
+    "crc32": "7f495dd7"
+   }
+  ],
+  "parsed": {
+   "member": "cm.txt",
+   "logical_records": 21229
+  },
+  "row_delta_vs_loader_rows": 198
+ },
+ {
+  "table": "communication_costs",
+  "cycle": 2026,
+  "url": "https://www.fec.gov/files/bulk-downloads/2026/CommunicationCosts_2026.csv",
+  "lock": {
+   "bytes": 38922,
+   "sha256": "4f09b07096fd99bf3e52c7504e543263776dc1dcb83d8859bef0a6edadf11581",
+   "final_rows": 130,
+   "original_loader_rows": 130,
+   "strict_source_rows": 130
+  },
+  "download": {
+   "url": "https://www.fec.gov/files/bulk-downloads/2026/CommunicationCosts_2026.csv",
+   "size": 48982,
+   "etag": "\"4a45118735d88c313011c39ce54c70ff\"",
+   "last_modified": "Sun, 20 Dec 2026 10:12:39 GMT",
+   "sha256": "ce2e5006e0d970150537186baa670c2432005a5f82c4717f54a0f781643271c5",
+   "downloaded_bytes": 48982,
+   "checked_utc": "2026-12-20T18:18:43.447104+00:00"
+  },
+  "sha256_matches_lock": false,
+  "parsed": {
+   "header_columns": 25,
+   "logical_records": 165
+  },
+  "row_delta_vs_loader_rows": 35,
+  "row_delta_vs_strict_source_rows": 35
+ },
+ {
+  "table": "electioneering_communications",
+  "cycle": 2026,
+  "url": "https://www.fec.gov/files/bulk-downloads/2026/ElectioneeringComm_2026.csv",
+  "lock": {
+   "bytes": 12808,
+   "sha256": "aa88e86dc492e5d0f854de7d6c18d448f07e2d9bf743821a5586e3a359849bae",
+   "final_rows": 47,
+   "original_loader_rows": 47,
+   "strict_source_rows": 47
+  },
+  "download": {
+   "url": "https://www.fec.gov/files/bulk-downloads/2026/ElectioneeringComm_2026.csv",
+   "size": 12275,
+   "etag": "\"b90c9379909bc11b7f92f1e23c99c382\"",
+   "last_modified": "Sun, 20 Dec 2026 10:12:47 GMT",
+   "sha256": "203e6145e1f6b66c802b3520f6cc277fa9fee036a090df9a9053b01432e6681a",
+   "downloaded_bytes": 12275,
+   "checked_utc": "2026-12-20T18:18:45.036701+00:00"
+  },
+  "sha256_matches_lock": false,
+  "parsed": {
+   "header_columns": 19,
+   "logical_records": 45
+  },
+  "row_delta_vs_loader_rows": -2,
+  "row_delta_vs_strict_source_rows": -2
+ },
+ {
+  "table": "committee_contributions",
+  "cycle": 2026,
+  "url": "https://www.fec.gov/files/bulk-downloads/2026/pas226.zip",
+  "lock": {
+   "bytes": 9165919,
+   "sha256": "d72503cffb0ec17ff4c53acb0a7d16e39f4b5c43c91af232c6cb8d9cb9d811d5",
+   "final_rows": 239201,
+   "original_loader_rows": 239201,
+   "strict_source_rows": null
+  },
+  "download": {
+   "url": "https://www.fec.gov/files/bulk-downloads/2026/pas226.zip",
+   "size": 9936773,
+   "etag": "\"9852e4d34dc2eeae6da4365361ea8641-2\"",
+   "last_modified": "Sun, 13 Dec 2026 18:55:09 GMT",
+   "sha256": "3e822d8d2bbf69924a057b99485681f20bcacb0a9193d8f1d10e5b5ecd072c91",
+   "downloaded_bytes": 9936773,
+   "checked_utc": "2026-12-20T18:18:47.987723+00:00"
+  },
+  "sha256_matches_lock": false,
+  "members": [
+   {
+    "member": "itpas2.txt",
+    "uncompressed_bytes": 45474872,
+    "compressed_bytes": 9936603,
+    "crc32": "3e0d3ce5"
+   }
+  ],
+  "parsed": {
+   "member": "itpas2.txt",
+   "logical_records": 261172
+  },
+  "row_delta_vs_loader_rows": 21971
+ },
+ {
+  "table": "independent_expenditures",
+  "cycle": 2026,
+  "url": "https://www.fec.gov/files/bulk-downloads/2026/independent_expenditure_2026.csv",
+  "lock": {
+   "bytes": 13673737,
+   "sha256": "1ebc03c77dd8482b03f59aa9f715c4e4097c07b47a2cdaf78d6687ec40999fba",
+   "final_rows": 46973,
+   "original_loader_rows": 51044,
+   "strict_source_rows": 51186
+  },
+  "download": {
+   "url": "https://www.fec.gov/files/bulk-downloads/2026/independent_expenditure_2026.csv",
+   "size": 13900399,
+   "etag": "\"7cbb0cca726b720e294a5421b07c2c31-2\"",
+   "last_modified": "Sun, 20 Dec 2026 10:14:02 GMT",
+   "sha256": "afd6da7ce8e0ef1c35c3357fcbbc212866a8c79d1f9f21d670cf7367b08e721f",
+   "downloaded_bytes": 13900399,
+   "checked_utc": "2026-12-20T18:18:51.403754+00:00"
+  },
+  "sha256_matches_lock": false,
+  "parsed": {
+   "header_columns": 23,
+   "logical_records": 52041
+  },
+  "row_delta_vs_loader_rows": 997,
+  "row_delta_vs_strict_source_rows": 855
+ },
+ {
+  "table": "operating_expenditures",
+  "cycle": 2026,
+  "url": "https://www.fec.gov/files/bulk-downloads/2026/oppexp26.zip",
+  "lock": {
+   "bytes": 52644982,
+   "sha256": "8bd18eeee3ec682fb4525121dc88c0f671cb93fa6c8c8078eaf6acda39d699ed",
+   "final_rows": 1745974,
+   "original_loader_rows": 1745974,
+   "strict_source_rows": null
+  },
+  "download": {
+   "url": "https://www.fec.gov/files/bulk-downloads/2026/oppexp26.zip",
+   "size": 58558040,
+   "etag": "\"3af8f6212638b2c2b5ffa342ad88504f-7\"",
+   "last_modified": "Sun, 13 Dec 2026 18:56:53 GMT",
+   "sha256": "e5929870ad5434ba3090ae24ed0eb50b76f18ed4f48bd1b2dd797cdf2b3f444c",
+   "downloaded_bytes": 58558040,
+   "checked_utc": "2026-12-20T18:19:10.293924+00:00"
+  },
+  "sha256_matches_lock": false,
+  "members": [
+   {
+    "member": "oppexp.txt",
+    "uncompressed_bytes": 372145877,
+    "compressed_bytes": 58557870,
+    "crc32": "1c51d067"
+   }
+  ],
+  "parsed": {
+   "member": "oppexp.txt",
+   "logical_records": 1938795
+  },
+  "row_delta_vs_loader_rows": 192821
+ },
+ {
+  "table": "committee_to_committee",
+  "cycle": 2026,
+  "url": "https://www.fec.gov/files/bulk-downloads/2026/oth26.zip",
+  "lock": {
+   "bytes": 218122437,
+   "sha256": "b60791e199ada9caccdba54112df1419eb4a4a2c1e71140be4c52806e6834490",
+   "final_rows": 10075883,
+   "original_loader_rows": 10075883,
+   "strict_source_rows": null
+  },
+  "download": {
+   "url": "https://www.fec.gov/files/bulk-downloads/2026/oth26.zip",
+   "size": 231573465,
+   "etag": "\"989d27ab3f50375bc9116249fc923200-28\"",
+   "last_modified": "Sun, 13 Dec 2026 18:56:35 GMT",
+   "sha256": "94db4bb39cb528f762bfe219ee53adc4aca7ce5a3961a42534bc5d27670018a2",
+   "downloaded_bytes": 231573465,
+   "checked_utc": "2026-12-20T18:19:47.082419+00:00"
+  },
+  "sha256_matches_lock": false,
+  "members": [
+   {
+    "member": "itoth.txt",
+    "uncompressed_bytes": 1932335437,
+    "compressed_bytes": 231573297,
+    "crc32": "3d707cf3"
+   }
+  ],
+  "parsed": {
+   "member": "itoth.txt",
+   "logical_records": 10510934
+  },
+  "row_delta_vs_loader_rows": 435051
+ },
+ {
+  "table": "committee_contributions",
+  "cycle": 2022,
+  "url": "https://www.fec.gov/files/bulk-downloads/2022/pas222.zip",
+  "lock": {
+   "bytes": 25588555,
+   "sha256": "69518d49c8ef0847bf8307a9ba4b41d932c1582a06f155bbcfce19d8f44fb0fc",
+   "final_rows": 749163,
+   "original_loader_rows": 749163,
+   "strict_source_rows": null
+  },
+  "download": {
+   "url": "https://www.fec.gov/files/bulk-downloads/2022/pas222.zip",
+   "size": 25880919,
+   "etag": "\"9c424e5416eef6dcfe81cbbb28b44c92-4\"",
+   "last_modified": "Sun, 13 Dec 2026 18:51:13 GMT",
+   "sha256": "c9e2577b14ed08321e0e5d80be30584995fad63420501a527bdb58deab854570",
+   "downloaded_bytes": 25880919,
+   "checked_utc": "2026-12-20T18:20:15.799155+00:00"
+  },
+  "sha256_matches_lock": false,
+  "members": [
+   {
+    "member": "itpas2.txt",
+    "uncompressed_bytes": 130919427,
+    "compressed_bytes": 25880749,
+    "crc32": "19736271"
+   }
+  ],
+  "parsed": {
+   "member": "itpas2.txt",
+   "logical_records": 749218
+  },
+  "row_delta_vs_loader_rows": 55
+ },
+ {
+  "table": "committee_contributions",
+  "cycle": 2024,
+  "url": "https://www.fec.gov/files/bulk-downloads/2024/pas224.zip",
+  "lock": {
+   "bytes": 24678487,
+   "sha256": "a04e4958a613e0800e9c3c7ea9c55ade5713acaf3ed433495fd9c04b89606114",
+   "final_rows": 703163,
+   "original_loader_rows": 703163,
+   "strict_source_rows": null
+  },
+  "download": {
+   "url": "https://www.fec.gov/files/bulk-downloads/2024/pas224.zip",
+   "size": 24523584,
+   "etag": "\"163d3543250b7fc1eb890109f93bfbfb-3\"",
+   "last_modified": "Sun, 13 Dec 2026 21:52:05 GMT",
+   "sha256": "1258749b4b00c7ee5fdf031931840a5009dfa91aa5126de5a4088b1d16b8d88c",
+   "downloaded_bytes": 24523584,
+   "checked_utc": "2026-12-20T18:20:33.441156+00:00"
+  },
+  "sha256_matches_lock": false,
+  "members": [
+   {
+    "member": "itpas2.txt",
+    "uncompressed_bytes": 122363655,
+    "compressed_bytes": 24523414,
+    "crc32": "f545583a"
+   }
+  ],
+  "parsed": {
+   "member": "itpas2.txt",
+   "logical_records": 703181
+  },
+  "row_delta_vs_loader_rows": 18
+ },
+ {
+  "table": "operating_expenditures",
+  "cycle": 2022,
+  "url": "https://www.fec.gov/files/bulk-downloads/2022/oppexp22.zip",
+  "lock": {
+   "bytes": 61909594,
+   "sha256": "81086c930ba7c12f1a3c14f0ce4ab79ccfc0febed752406e21696046a7f779b6",
+   "final_rows": 1962279,
+   "original_loader_rows": 1962279,
+   "strict_source_rows": null
+  },
+  "download": {
+   "url": "https://www.fec.gov/files/bulk-downloads/2022/oppexp22.zip",
+   "size": 61912242,
+   "etag": "\"4df38684428aea000bef05165ab92cef-8\"",
+   "last_modified": "Sun, 13 Dec 2026 18:52:19 GMT",
+   "sha256": "0ff303eb94d5783a8fcfa200b3c8e74a211bd95c8537a68e6ae72a05b1600e9f",
+   "downloaded_bytes": 61912242,
+   "checked_utc": "2026-12-20T18:20:39.054234+00:00"
+  },
+  "sha256_matches_lock": false,
+  "members": [
+   {
+    "member": "oppexp.txt",
+    "uncompressed_bytes": 376665034,
+    "compressed_bytes": 61912072,
+    "crc32": "3be8b14b"
+   }
+  ],
+  "parsed": {
+   "member": "oppexp.txt",
+   "logical_records": 1962279
+  },
+  "row_delta_vs_loader_rows": 0
+ },
+ {
+  "table": "operating_expenditures",
+  "cycle": 2024,
+  "url": "https://www.fec.gov/files/bulk-downloads/2024/oppexp24.zip",
+  "lock": {
+   "bytes": 67913840,
+   "sha256": "3911dc80c6e54ae02c737fbf01c6c2efdbf89472d9704199906c603811ec0e6d",
+   "final_rows": 2249912,
+   "original_loader_rows": 2249912,
+   "strict_source_rows": null
+  },
+  "download": {
+   "url": "https://www.fec.gov/files/bulk-downloads/2024/oppexp24.zip",
+   "size": 67914718,
+   "etag": "\"8330ae27a35ff4b29e825d0015bf3008-9\"",
+   "last_modified": "Sun, 13 Dec 2026 21:54:19 GMT",
+   "sha256": "767bdbc1499d2ff32b43f7913f12e9306f8ed88c2354c62a7052ef35f435e611",
+   "downloaded_bytes": 67914718,
+   "checked_utc": "2026-12-20T18:21:00.698891+00:00"
+  },
+  "sha256_matches_lock": false,
+  "members": [
+   {
+    "member": "oppexp.txt",
+    "uncompressed_bytes": 429580043,
+    "compressed_bytes": 67914548,
+    "crc32": "6128aa90"
+   }
+  ],
+  "parsed": {
+   "member": "oppexp.txt",
+   "logical_records": 2249934
+  },
+  "row_delta_vs_loader_rows": 22
+ },
+ {
+  "table": "committee_to_committee",
+  "cycle": 2022,
+  "url": "https://www.fec.gov/files/bulk-downloads/2022/oth22.zip",
+  "lock": {
+   "bytes": 146758172,
+   "sha256": "ad7ab534fe5722acf82e5c8dca750e440da2c08e55918475712febbab502ce05",
+   "final_rows": 5364412,
+   "original_loader_rows": 5364412,
+   "strict_source_rows": null
+  },
+  "download": {
+   "url": "https://www.fec.gov/files/bulk-downloads/2022/oth22.zip",
+   "size": 146758276,
+   "etag": "\"aaf72def3c403f1e85e053f3acad21ea-18\"",
+   "last_modified": "Sun, 13 Dec 2026 18:51:59 GMT",
+   "sha256": "7b7d91339c46bc982eb7a4df48afca2b43bd6a958ee6b58f1514d1bbeec6f94f",
+   "downloaded_bytes": 146758276,
+   "checked_utc": "2026-12-20T18:21:19.097738+00:00"
+  },
+  "sha256_matches_lock": false,
+  "members": [
+   {
+    "member": "itoth.txt",
+    "uncompressed_bytes": 936453910,
+    "compressed_bytes": 146758108,
+    "crc32": "38ae1156"
+   }
+  ],
+  "parsed": {
+   "member": "itoth.txt",
+   "logical_records": 5364410
+  },
+  "row_delta_vs_loader_rows": -2
+ },
+ {
+  "table": "committee_to_committee",
+  "cycle": 2024,
+  "url": "https://www.fec.gov/files/bulk-downloads/2024/oth24.zip",
+  "lock": {
+   "bytes": 505098892,
+   "sha256": "bed8ec01c8966000df8e7f004a1e7462c258feac857b933dd06f7deffbf992e1",
+   "final_rows": 18666858,
+   "original_loader_rows": 18666858,
+   "strict_source_rows": null
+  },
+  "download": {
+   "url": "https://www.fec.gov/files/bulk-downloads/2024/oth24.zip",
+   "size": 505079488,
+   "etag": "\"5910920cd772fc7254fe264c2729ace4-61\"",
+   "last_modified": "Sun, 13 Dec 2026 21:53:58 GMT",
+   "sha256": "ace9532c724a70127b008ddf1efb3e4d3ba8094fe63a95b6d0b1b32d14cfb987",
+   "downloaded_bytes": 505079488,
+   "checked_utc": "2026-12-20T18:21:48.949443+00:00"
+  },
+  "sha256_matches_lock": false,
+  "members": [
+   {
+    "member": "itoth.txt",
+    "uncompressed_bytes": 3283672899,
+    "compressed_bytes": 505079320,
+    "crc32": "681e69b8"
+   }
+  ],
+  "parsed": {
+   "member": "itoth.txt",
+   "logical_records": 18666826
+  },
+  "row_delta_vs_loader_rows": -32
+ }
+]
