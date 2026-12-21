@@ -1,0 +1,42 @@
+repo: Nason/fec-database
+file: fec.duckdb
+pretty_name: FEC Campaign Finance Database
+license: other
+license_name: public-domain
+license_link: https://www.fec.gov/data/browse-data/?tab=bulk-data
+tags: [campaign-finance, fec, elections, political-donations, pac, duckdb, government-data, politics, united-states]
+size_category: 100M<n<1B
+alias: fec
+intro: |
+  Federal campaign finance filings from [FEC bulk data](https://www.fec.gov/data/browse-data/?tab=bulk-data),
+  cycles 2004-2026, as one queryable DuckDB database: candidates, committees,
+  individual contributions, PAC spending, operating expenditures, independent
+  expenditures, electioneering and communication costs, with pre-built
+  analysis views (`v_candidate_totals`, `v_top_donors`, `v_pac_to_candidate`,
+  `v_daily_donations`) that exclude conduit/earmark double counting and memo
+  rows and net out refunds.
+quick_start_sql: |
+  SET memory_limit='512MiB'; SET threads=1;
+  -- Top presidential candidates by individual donations (2024 cycle)
+  SELECT c.CAND_NAME, c.CAND_PTY_AFFILIATION AS party,
+      SUM(i.TRANSACTION_AMT) AS total, COUNT(*) AS donations
+  FROM fec.individual_contributions i
+  JOIN fec.candidates c ON i.CMTE_ID = c.CAND_PCC AND i.cycle = c.cycle
+  WHERE i.cycle = 2024 AND c.CAND_OFFICE = 'P' AND i.TRANSACTION_AMT > 0
+  GROUP BY 1, 2 ORDER BY total DESC LIMIT 10;
+footer: |
+  Transaction rows are itemized filings, not unique donors or a complete
+  census; entity IDs recur across cycles, so join with `cycle` and aggregate
+  child transactions before combining. Independent-expenditure filings are
+  amendment-deduplicated (latest version per filing chain). The 2026 cycle is
+  in progress: FEC regenerates these bulk files weekly, and this snapshot is
+  frozen to the exact source bytes recorded in `release-manifest.json`
+  (URL, byte size, SHA-256 and retrieval time for every consumed file).
+
+  Underlying FEC records are public domain for copyright purposes, but
+  contributor names and addresses may not be sold or used commercially or to
+  solicit contributions/donations; see the
+  [FEC guidance](https://www.fec.gov/updates/sale-or-use-contributor-information/).
+  The MIT license covers the build code, not a waiver of these restrictions.
+
+  Build pipeline, audits and rebuild evidence: https://github.com/ian-nason/fec-database

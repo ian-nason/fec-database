@@ -1,5 +1,31 @@
 # Changelog
 
+## 2026-12-20 — Data refresh (FEC bulk files as of 2026-12-20) and strict standalone parsing
+
+- Full from-source rebuild, cycles 2004–2026: 364,357,436 rows across 10
+  tables (previously 360,160,461). The live 2026 cycle grew
+  (`individual_contributions` +3,506,090, `committee_to_committee` +456,129,
+  `operating_expenditures` +207,893, `committee_contributions` +26,241, plus
+  candidate/committee master updates) and FEC issued small 2022/2024
+  corrections. Published to Nason/fec-database as an exact-identity verified
+  release; evidence in `releases/2026-12-20/` (exact source manifest,
+  per-partition reconciliation against the November 9 lock — zero hard
+  failures — and the verified release manifest).
+- Builder: standalone CSVs (independent expenditures, electioneering,
+  communication costs) are now parsed strictly instead of with
+  `ignore_errors=true`, which silently dropped ragged rows (up to 11,604 per
+  cycle in independent expenditures). Strict counts reproduce the November 9
+  lock exactly on every size-unchanged partition.
+- Builder: every download records URL, byte size, streamed SHA-256,
+  ETag/Last-Modified and retrieval time in `<file>.meta.json`, embedded in
+  the build manifest (headers included); per-file size allowance enforced
+  (`DATAPOND_MAX_DOWNLOAD_BYTES`, default 6 GiB).
+- New `scripts/build_source_manifest.py` (publishable exact source manifest
+  from a build manifest) and `scripts/reconcile_rebuild.py` (per-table/cycle
+  reconciliation of a rebuilt database against the previous release's source
+  lock and inventory verdicts); `card.yaml` for datapond-build 0.1.5
+  `publish_release`.
+
 ## 2026-12-20 — Source inventory check (no rebuild, nothing published)
 
 - Every URL locked by the published November 9 snapshot

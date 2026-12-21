@@ -16,9 +16,9 @@ Usage:
 """
 
 import argparse
+import hashlib
 import os
 import io
-import re
 import shutil
 import sys
 import time
@@ -162,12 +162,19 @@ def download_file(url: str, dest: Path, desc: str = "") -> bool:
     size (``<file>.meta.json``) equals what the FEC server reports now, so a rebuild picks up
     re-issued bulk files; ``DATAPOND_REFRESH=skip`` reuses whatever is on disk (offline).
     The download goes to ``<file>.part`` and replaces the destination atomically.
+
+    Every fresh download records a full source identity in ``<file>.meta.json``:
+    URL, byte size, streamed SHA-256, ETag / Last-Modified, and retrieval time
+    (UTC), so the build can emit an exact source manifest without re-reading
+    deleted archives. A per-file size bound (``DATAPOND_MAX_DOWNLOAD_BYTES``,
+    default 6 GiB) refuses any source larger than the approved allowance.
     """
     if dest.exists() and dest.stat().st_size > 0:
         if os.environ.get("DATAPOND_REFRESH") == "skip" or cached_is_current(url, dest):
             return True
         print(f"    {desc or dest.name}: cached copy differs from the source or has no record; re-downloading")
 
+    max_bytes = int(os.environ.get("DATAPOND_MAX_DOWNLOAD_BYTES", 6 * 1024**3))
     dest.parent.mkdir(parents=True, exist_ok=True)
     part = dest.with_name(dest.name + ".part")
     if part.exists():raise FileExistsError("Existing partial download preserved: "+str(part))
@@ -179,12 +186,17 @@ def download_file(url: str, dest: Path, desc: str = "") -> bool:
             r.raise_for_status()
 
             total = int(r.headers.get("content-length", 0))
+            if max(total, 0) > max_bytes:
+                raise RuntimeError(
+                    f"source exceeds per-file download allowance "
+                    f"({total} > {max_bytes} bytes): {url}")
             identity = {"url": url}
             if r.headers.get("etag"):
                 identity["etag"] = r.headers["etag"].strip('"').replace("W/", "")
             if r.headers.get("last-modified"):
                 identity["last_modified"] = r.headers["last-modified"]
             received = 0
+            digest = hashlib.sha256()
             with open(part, "wb") as f:
                 with tqdm(
                     total=total, unit="B", unit_scale=True,
@@ -192,7 +204,12 @@ def download_file(url: str, dest: Path, desc: str = "") -> bool:
                 ) as pbar:
                     for chunk in r.iter_content(chunk_size=1024 * 256):
                         f.write(chunk)
+                        digest.update(chunk)
                         received += len(chunk)
+                        if received > max_bytes:
+                            raise RuntimeError(
+                                f"transfer exceeded per-file download allowance "
+                                f"({received} > {max_bytes} bytes): {url}")
                         pbar.update(len(chunk))
             # A dropped connection can end iter_content without raising;
             # an incomplete zip then fails extraction (or worse, a truncated
@@ -200,6 +217,8 @@ def download_file(url: str, dest: Path, desc: str = "") -> bool:
             if total and received != total:
                 raise IOError(f"truncated download: {received}/{total} bytes")
             identity["size"] = received
+            identity["sha256"] = digest.hexdigest()
+            identity["retrieved_utc"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
             os.replace(part, dest)
             _meta_path(dest).write_text(json.dumps(identity, indent=1))
             return True
@@ -207,6 +226,31 @@ def download_file(url: str, dest: Path, desc: str = "") -> bool:
             print(f"    WARNING: download attempt {attempt + 1}/3 for {url}: {e}")
             part.unlink(missing_ok=True)
     raise RuntimeError(f'Download failed after three attempts: {url}')
+
+
+def source_identity(dest: Path) -> dict:
+    """The recorded ``<file>.meta.json`` identity of a downloaded source.
+
+    A cached file re-used from a prior verified download keeps that download's
+    recorded identity (including its sha256 and retrieval time); a file with no
+    usable record gets a fresh streamed hash so the manifest is never silent.
+    """
+    try:
+        meta = json.loads(_meta_path(dest).read_text())
+    except (OSError, ValueError):
+        meta = {}
+    if not meta.get("sha256") and dest.exists():
+        digest = hashlib.sha256()
+        with dest.open("rb") as fh:
+            for block in iter(lambda: fh.read(1024**2), b""):
+                digest.update(block)
+        meta.setdefault("url", "")
+        meta["size"] = dest.stat().st_size
+        meta["sha256"] = digest.hexdigest()
+        meta["hashed_from_disk_utc"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    return {k: meta[k] for k in
+            ("url", "size", "sha256", "etag", "last_modified", "retrieved_utc",
+             "checked_utc", "hashed_from_disk_utc") if k in meta}
 
 
 def download_headers(data_dir: Path) -> dict[str, list[str]]:
@@ -345,75 +389,91 @@ def load_standalone_csv(
     csv_path: Path,
     cycle: int,
 ) -> int:
-    """Load a comma-delimited CSV with headers into DuckDB. Returns row count."""
-    exists = con.execute(
-        "SELECT COUNT(*) FROM information_schema.tables "
-        f"WHERE table_name = '{table_name}'"
-    ).fetchone()[0] > 0
+    """Strict, exact-count load of a comma-delimited standalone CSV with header.
 
-    if not exists:
-        con.execute(f"""
-            CREATE TABLE {table_name} AS
-            SELECT *, {cycle}::INTEGER AS cycle
-            FROM read_csv('{csv_path}',
-                header=true,
-                ignore_errors=true,
-                null_padding=true,
-                strict_mode=false,
-                all_varchar=true,
-                parallel=false
-            )
-            WHERE 1=0
-        """)
+    The published snapshots parse these files strictly (October 2026 bounded
+    loader): every logical record is kept, trailing all-empty spillover fields
+    are trimmed, short records are padded to the header width, and any other
+    malformation stops the build. The previous ``ignore_errors=true`` loader
+    silently dropped ragged rows (up to 11,604 per cycle in the messier
+    independent-expenditure files). The source is first rewritten as a
+    canonical QUOTE_ALL CSV so DuckDB's strict reader sees exact-width rows;
+    the canonical copy is removed after the verified load. Returns the number
+    of logical records loaded.
+    """
+    import csv
 
-    # Insert — handle schema differences across cycles
+    csv.field_size_limit(1024**2)
+    canonical = csv_path.with_name(csv_path.name + ".canonical.csv")
+    if canonical.exists():
+        raise FileExistsError(f"Prior canonicalization evidence exists: {canonical}")
+    count = trimmed = padded = 0
     try:
-        con.execute(f"""
-            INSERT INTO {table_name} BY NAME
-            SELECT *, {cycle}::INTEGER AS cycle
-            FROM read_csv('{csv_path}',
-                header=true,
-                ignore_errors=true,
-                null_padding=true,
-                strict_mode=false,
-                all_varchar=true,
-                parallel=false
-            )
-        """)
-    except Exception:
-        # Schema mismatch — add missing columns and retry
-        temp_cols = con.execute(f"""
-            SELECT column_name FROM (
-                DESCRIBE SELECT * FROM read_csv('{csv_path}',
-                    header=true, ignore_errors=true, null_padding=true,
-                    strict_mode=false, all_varchar=true, parallel=false
-                )
-            )
-        """).fetchall()
-        existing = {
-            r[0] for r in con.execute(f"DESCRIBE {table_name}").fetchall()
-        }
-        for (col,) in temp_cols:
-            if col not in existing:
-                con.execute(
-                    f'ALTER TABLE {table_name} ADD COLUMN "{col}" VARCHAR'
-                )
-        con.execute(f"""
-            INSERT INTO {table_name} BY NAME
-            SELECT *, {cycle}::INTEGER AS cycle
-            FROM read_csv('{csv_path}',
-                header=true,
-                ignore_errors=true,
-                null_padding=true,
-                strict_mode=false,
-                all_varchar=true,
-                parallel=false
-            )
-        """)
+        with csv_path.open(encoding="utf-8-sig", newline="") as source, \
+             canonical.open("x", encoding="utf-8", newline="") as out:
+            reader = csv.reader(source, strict=True)
+            header = [c.strip() for c in next(reader)]
+            if (not header or len(set(c.lower() for c in header)) != len(header)
+                    or any(not c or c.lower() == "cycle" for c in header)):
+                raise ValueError(f"Invalid, duplicate or reserved standalone header: {csv_path.name}")
+            writer = csv.writer(out, lineterminator="\n", quoting=csv.QUOTE_ALL)
+            writer.writerow(header)
+            for record in reader:
+                if not record:
+                    continue
+                if len(record) > len(header):
+                    if any(x != "" for x in record[len(header):]):
+                        raise ValueError(
+                            f"Extra nonempty fields at {csv_path.name} logical record {count + 1}")
+                    record = record[:len(header)]
+                    trimmed += 1
+                if len(record) < len(header):
+                    padded += 1
+                    record += [""] * (len(header) - len(record))
+                writer.writerow(record)
+                count += 1
 
-    count = con.execute(
+        spec = build_column_spec(header)
+        reader_sql = (
+            f"read_csv('{canonical}', columns={spec}, delim=',', quote='\"', escape='\"', "
+            "header=true, auto_detect=false, parallel=false, null_padding=false, "
+            "strict_mode=true, ignore_errors=false, buffer_size=1048576, max_line_size=1048576)"
+        )
+        exists = con.execute(
+            "SELECT COUNT(*) FROM information_schema.tables "
+            f"WHERE table_name = '{table_name}'"
+        ).fetchone()[0] > 0
+        if not exists:
+            con.execute(f"""
+                CREATE TABLE {table_name} AS
+                SELECT *, {cycle}::INTEGER AS cycle FROM {reader_sql} WHERE 1=0
+            """)
+        elif con.execute(
+            f"SELECT COUNT(*) FROM {table_name} WHERE cycle = {cycle}"
+        ).fetchone()[0]:
+            raise ValueError(f"Cycle already contains rows; refusing duplicate load: {table_name}/{cycle}")
+        # Schema differences across cycles: add any new columns, insert BY NAME.
+        existing = {r[0] for r in con.execute(f"DESCRIBE {table_name}").fetchall()}
+        for col in header:
+            if col not in existing:
+                con.execute(f'ALTER TABLE {table_name} ADD COLUMN "{col}" VARCHAR')
+        con.execute(f"""
+            INSERT INTO {table_name} BY NAME
+            SELECT *, {cycle}::INTEGER AS cycle FROM {reader_sql}
+        """)
+    finally:
+        canonical.unlink(missing_ok=True)
+
+    loaded = con.execute(
         f"SELECT COUNT(*) FROM {table_name} WHERE cycle = {cycle}"
     ).fetchone()[0]
+    if loaded != count:
+        raise RuntimeError(
+            f"Standalone logical-record count mismatch: {table_name}/{cycle}: "
+            f"{loaded} loaded vs {count} parsed")
+    if trimmed or padded:
+        print(f"    {table_name}/{cycle}: {count:,} records "
+              f"({trimmed:,} trailing-empty trimmed, {padded:,} short padded)")
     return count
 
 
@@ -989,6 +1049,10 @@ def main():
     print(f"\n[1/8] Downloading header files")
     headers = download_headers(args.data_dir)
     print(f"  {len(headers)} header files loaded")
+    manifest['headers'] = [
+        dict(file=header_file, **source_identity(args.data_dir / 'headers' / header_file))
+        for _, _, _, header_file in BULK_TABLES]
+    manifest_path.write_text(json.dumps(manifest, indent=2))
 
     # ------------------------------------------------------------------
     # Step 2: Download and load bulk tables
@@ -1022,7 +1086,9 @@ def main():
             # Stream the exact root member; never materialize the full text file.
             n = load_bulk_table(con, table_name, zip_path, columns, cycle, member=data_file)
             total_rows += n
-            manifest['sources'].append({'table':table_name,'cycle':cycle,'rows':n,'receipt':str(zip_path)+'.load.json'})
+            manifest['sources'].append({'table':table_name,'cycle':cycle,'rows':n,
+                                        'receipt':str(zip_path)+'.load.json',
+                                        'source':{'url':zip_url,**source_identity(zip_path)}})
             manifest_path.write_text(json.dumps(manifest,indent=2))
             zip_path.unlink()  # Only after EOF/CRC, row accounting and durable source receipt.
 
@@ -1055,24 +1121,14 @@ def main():
 
             n = load_standalone_csv(con, table_name, csv_path, cycle)
             total_rows += n
-            manifest['sources'].append({'table':table_name,'cycle':cycle,'rows':n})
+            manifest['sources'].append({'table':table_name,'cycle':cycle,'rows':n,
+                                        'source':{'url':csv_url,**source_identity(csv_path)}})
             manifest_path.write_text(json.dumps(manifest,indent=2))
             csv_path.unlink()
 
         if total_rows > 0:
             built.add(table_name)
             print(f"    -> {table_name}: {total_rows:,} rows")
-
-            # null_padding + ignore_errors on ragged CSVs can invent
-            # anonymous columnNNN columns holding spillover junk; drop them
-            cols = [r[0] for r in con.execute(
-                f"SELECT column_name FROM information_schema.columns WHERE table_name = '{table_name}'"
-            ).fetchall()]
-            junk = [c for c in cols if re.fullmatch(r"column\d+", c)]
-            for c in junk:
-                con.execute(f'ALTER TABLE {table_name} DROP COLUMN "{c}"')
-            if junk:
-                print(f"    -> dropped {len(junk)} junk column(s) from {table_name}")
 
             if table_name == "independent_expenditures":
                 n_amend = dedupe_ie_amendments(con)

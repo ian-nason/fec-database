@@ -1,0 +1,1006 @@
+{
+  "generated_utc": "2026-12-21T01:29:52Z",
+  "database": "/home/inason/datapond-scratch/run-20261220-fable/fec/build2/fec.duckdb",
+  "baseline_lock": "releases/2026-11-09/source-lock.json",
+  "duckdb_version": "1.4.4",
+  "totals": {
+    "previous_total_rows": 360160461,
+    "rebuilt_total_rows": 364357436,
+    "delta": 4196975
+  },
+  "hard_failures": [],
+  "tables": {
+    "candidate_committee_links": {
+      "schema_unchanged": true,
+      "previous_total": 74806,
+      "rebuilt_total": 74889,
+      "cycles": {
+        "2004": {
+          "previous_rows": 3754,
+          "rebuilt_rows": 3754,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2006": {
+          "previous_rows": 3876,
+          "rebuilt_rows": 3876,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2008": {
+          "previous_rows": 4271,
+          "rebuilt_rows": 4271,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2010": {
+          "previous_rows": 5175,
+          "rebuilt_rows": 5175,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2012": {
+          "previous_rows": 6131,
+          "rebuilt_rows": 6131,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2014": {
+          "previous_rows": 6245,
+          "rebuilt_rows": 6245,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2016": {
+          "previous_rows": 6407,
+          "rebuilt_rows": 6407,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2018": {
+          "previous_rows": 7180,
+          "rebuilt_rows": 7180,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2020": {
+          "previous_rows": 7055,
+          "rebuilt_rows": 7055,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2022": {
+          "previous_rows": 7683,
+          "rebuilt_rows": 7683,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2024": {
+          "previous_rows": 8619,
+          "rebuilt_rows": 8619,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2026": {
+          "previous_rows": 8410,
+          "rebuilt_rows": 8493,
+          "delta": 83,
+          "inventory_verdict": "rows-changed",
+          "inventory_parsed_records": 8493,
+          "check": "must-equal-inventory-parse",
+          "status": "ok"
+        }
+      }
+    },
+    "candidates": {
+      "schema_unchanged": true,
+      "previous_total": 77688,
+      "rebuilt_total": 77809,
+      "cycles": {
+        "2004": {
+          "previous_rows": 3814,
+          "rebuilt_rows": 3814,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2006": {
+          "previous_rows": 3704,
+          "rebuilt_rows": 3704,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2008": {
+          "previous_rows": 4072,
+          "rebuilt_rows": 4072,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2010": {
+          "previous_rows": 5126,
+          "rebuilt_rows": 5126,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2012": {
+          "previous_rows": 5628,
+          "rebuilt_rows": 5628,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2014": {
+          "previous_rows": 5536,
+          "rebuilt_rows": 5536,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2016": {
+          "previous_rows": 7396,
+          "rebuilt_rows": 7396,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2018": {
+          "previous_rows": 7371,
+          "rebuilt_rows": 7371,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2020": {
+          "previous_rows": 7758,
+          "rebuilt_rows": 7758,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2022": {
+          "previous_rows": 8578,
+          "rebuilt_rows": 8578,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2024": {
+          "previous_rows": 9796,
+          "rebuilt_rows": 9796,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2026": {
+          "previous_rows": 8909,
+          "rebuilt_rows": 9030,
+          "delta": 121,
+          "inventory_verdict": "rows-changed",
+          "inventory_parsed_records": 9030,
+          "check": "must-equal-inventory-parse",
+          "status": "ok"
+        }
+      }
+    },
+    "committee_contributions": {
+      "schema_unchanged": true,
+      "previous_total": 5334103,
+      "rebuilt_total": 5360417,
+      "cycles": {
+        "2004": {
+          "previous_rows": 245668,
+          "rebuilt_rows": 245668,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2006": {
+          "previous_rows": 266703,
+          "rebuilt_rows": 266703,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2008": {
+          "previous_rows": 305735,
+          "rebuilt_rows": 305735,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2010": {
+          "previous_rows": 325095,
+          "rebuilt_rows": 325095,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2012": {
+          "previous_rows": 395069,
+          "rebuilt_rows": 395069,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2014": {
+          "previous_rows": 350272,
+          "rebuilt_rows": 350272,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2016": {
+          "previous_rows": 516385,
+          "rebuilt_rows": 516385,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2018": {
+          "previous_rows": 349820,
+          "rebuilt_rows": 349820,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2020": {
+          "previous_rows": 887829,
+          "rebuilt_rows": 887829,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2022": {
+          "previous_rows": 749163,
+          "rebuilt_rows": 749218,
+          "delta": 55,
+          "inventory_verdict": "rows-changed",
+          "inventory_parsed_records": 749218,
+          "check": "must-equal-inventory-parse",
+          "status": "ok"
+        },
+        "2024": {
+          "previous_rows": 703163,
+          "rebuilt_rows": 703181,
+          "delta": 18,
+          "inventory_verdict": "rows-changed",
+          "inventory_parsed_records": 703181,
+          "check": "must-equal-inventory-parse",
+          "status": "ok"
+        },
+        "2026": {
+          "previous_rows": 239201,
+          "rebuilt_rows": 265442,
+          "delta": 26241,
+          "inventory_verdict": "rows-changed",
+          "inventory_parsed_records": 261172,
+          "check": "must-equal-inventory-parse",
+          "status": "DIFFERS-FROM-INVENTORY-PARSE"
+        }
+      }
+    },
+    "committee_to_committee": {
+      "schema_unchanged": true,
+      "previous_total": 48292895,
+      "rebuilt_total": 48748990,
+      "cycles": {
+        "2004": {
+          "previous_rows": 411455,
+          "rebuilt_rows": 411455,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2006": {
+          "previous_rows": 423705,
+          "rebuilt_rows": 423705,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2008": {
+          "previous_rows": 693387,
+          "rebuilt_rows": 693387,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2010": {
+          "previous_rows": 508928,
+          "rebuilt_rows": 508928,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2012": {
+          "previous_rows": 1013799,
+          "rebuilt_rows": 1013799,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2014": {
+          "previous_rows": 570489,
+          "rebuilt_rows": 570489,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2016": {
+          "previous_rows": 2147128,
+          "rebuilt_rows": 2147128,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2018": {
+          "previous_rows": 1015198,
+          "rebuilt_rows": 1015198,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2020": {
+          "previous_rows": 7401653,
+          "rebuilt_rows": 7401653,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2022": {
+          "previous_rows": 5364412,
+          "rebuilt_rows": 5364410,
+          "delta": -2,
+          "inventory_verdict": "rows-changed",
+          "inventory_parsed_records": 5364410,
+          "check": "must-equal-inventory-parse",
+          "status": "ok"
+        },
+        "2024": {
+          "previous_rows": 18666858,
+          "rebuilt_rows": 18666826,
+          "delta": -32,
+          "inventory_verdict": "rows-changed",
+          "inventory_parsed_records": 18666826,
+          "check": "must-equal-inventory-parse",
+          "status": "ok"
+        },
+        "2026": {
+          "previous_rows": 10075883,
+          "rebuilt_rows": 10532012,
+          "delta": 456129,
+          "inventory_verdict": "rows-changed",
+          "inventory_parsed_records": 10510934,
+          "check": "must-equal-inventory-parse",
+          "status": "DIFFERS-FROM-INVENTORY-PARSE"
+        }
+      }
+    },
+    "committees": {
+      "schema_unchanged": true,
+      "previous_total": 185838,
+      "rebuilt_total": 186036,
+      "cycles": {
+        "2004": {
+          "previous_rows": 9322,
+          "rebuilt_rows": 9322,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2006": {
+          "previous_rows": 9282,
+          "rebuilt_rows": 9282,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2008": {
+          "previous_rows": 10017,
+          "rebuilt_rows": 10017,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2010": {
+          "previous_rows": 11138,
+          "rebuilt_rows": 11138,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2012": {
+          "previous_rows": 14455,
+          "rebuilt_rows": 14455,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2014": {
+          "previous_rows": 14905,
+          "rebuilt_rows": 14905,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2016": {
+          "previous_rows": 17651,
+          "rebuilt_rows": 17651,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2018": {
+          "previous_rows": 19022,
+          "rebuilt_rows": 19022,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2020": {
+          "previous_rows": 18286,
+          "rebuilt_rows": 18286,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2022": {
+          "previous_rows": 19792,
+          "rebuilt_rows": 19792,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2024": {
+          "previous_rows": 20937,
+          "rebuilt_rows": 20937,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2026": {
+          "previous_rows": 21031,
+          "rebuilt_rows": 21229,
+          "delta": 198,
+          "inventory_verdict": "rows-changed",
+          "inventory_parsed_records": 21229,
+          "check": "must-equal-inventory-parse",
+          "status": "ok"
+        }
+      }
+    },
+    "communication_costs": {
+      "schema_unchanged": true,
+      "previous_total": 25768,
+      "rebuilt_total": 25803,
+      "cycles": {
+        "2010": {
+          "previous_rows": 5947,
+          "rebuilt_rows": 5947,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2012": {
+          "previous_rows": 5791,
+          "rebuilt_rows": 5791,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2014": {
+          "previous_rows": 3961,
+          "rebuilt_rows": 3961,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2016": {
+          "previous_rows": 2382,
+          "rebuilt_rows": 2382,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2018": {
+          "previous_rows": 1344,
+          "rebuilt_rows": 1344,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2020": {
+          "previous_rows": 1018,
+          "rebuilt_rows": 1018,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2022": {
+          "previous_rows": 4416,
+          "rebuilt_rows": 4416,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2024": {
+          "previous_rows": 779,
+          "rebuilt_rows": 779,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2026": {
+          "previous_rows": 130,
+          "rebuilt_rows": 165,
+          "delta": 35,
+          "inventory_verdict": "rows-changed",
+          "inventory_parsed_records": 165,
+          "check": "must-equal-inventory-parse",
+          "status": "ok"
+        }
+      }
+    },
+    "electioneering_communications": {
+      "schema_unchanged": true,
+      "previous_total": 1725,
+      "rebuilt_total": 1723,
+      "cycles": {
+        "2010": {
+          "previous_rows": 654,
+          "rebuilt_rows": 654,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2012": {
+          "previous_rows": 288,
+          "rebuilt_rows": 288,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2014": {
+          "previous_rows": 40,
+          "rebuilt_rows": 40,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2016": {
+          "previous_rows": 97,
+          "rebuilt_rows": 97,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2018": {
+          "previous_rows": 212,
+          "rebuilt_rows": 212,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2020": {
+          "previous_rows": 273,
+          "rebuilt_rows": 273,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2022": {
+          "previous_rows": 45,
+          "rebuilt_rows": 45,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2024": {
+          "previous_rows": 69,
+          "rebuilt_rows": 69,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2026": {
+          "previous_rows": 47,
+          "rebuilt_rows": 45,
+          "delta": -2,
+          "inventory_verdict": "rows-changed",
+          "inventory_parsed_records": 45,
+          "check": "must-equal-inventory-parse",
+          "status": "ok"
+        }
+      }
+    },
+    "independent_expenditures": {
+      "schema_unchanged": true,
+      "previous_total": 635427,
+      "rebuilt_total": 635599,
+      "cycles": {
+        "2010": {
+          "previous_rows": 36655,
+          "rebuilt_rows": 36655,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "note": "final rows are post amendment-dedupe; raw parse is pre-dedupe",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2012": {
+          "previous_rows": 99911,
+          "rebuilt_rows": 99911,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "note": "final rows are post amendment-dedupe; raw parse is pre-dedupe",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2014": {
+          "previous_rows": 65117,
+          "rebuilt_rows": 65117,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "note": "final rows are post amendment-dedupe; raw parse is pre-dedupe",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2016": {
+          "previous_rows": 159407,
+          "rebuilt_rows": 159407,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "note": "final rows are post amendment-dedupe; raw parse is pre-dedupe",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2018": {
+          "previous_rows": 38645,
+          "rebuilt_rows": 38645,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "note": "final rows are post amendment-dedupe; raw parse is pre-dedupe",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2020": {
+          "previous_rows": 71440,
+          "rebuilt_rows": 71440,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "note": "final rows are post amendment-dedupe; raw parse is pre-dedupe",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2022": {
+          "previous_rows": 55853,
+          "rebuilt_rows": 55853,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "note": "final rows are post amendment-dedupe; raw parse is pre-dedupe",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2024": {
+          "previous_rows": 61426,
+          "rebuilt_rows": 61426,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "note": "final rows are post amendment-dedupe; raw parse is pre-dedupe",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2026": {
+          "previous_rows": 46973,
+          "rebuilt_rows": 47145,
+          "delta": 172,
+          "inventory_verdict": "rows-changed",
+          "note": "final rows are post amendment-dedupe; raw parse is pre-dedupe",
+          "check": "must-differ-or-documented",
+          "status": "ok"
+        }
+      }
+    },
+    "individual_contributions": {
+      "schema_unchanged": true,
+      "previous_total": 285673429,
+      "rebuilt_total": 289179473,
+      "cycles": {
+        "2004": {
+          "previous_rows": 2460297,
+          "rebuilt_rows": 2460297,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "note": "multi-GiB sources were not fully parsed by the inventory (central directory only)",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2006": {
+          "previous_rows": 1830339,
+          "rebuilt_rows": 1830339,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "note": "multi-GiB sources were not fully parsed by the inventory (central directory only)",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2008": {
+          "previous_rows": 3356758,
+          "rebuilt_rows": 3356758,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "note": "multi-GiB sources were not fully parsed by the inventory (central directory only)",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2010": {
+          "previous_rows": 2111814,
+          "rebuilt_rows": 2111814,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "note": "multi-GiB sources were not fully parsed by the inventory (central directory only)",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2012": {
+          "previous_rows": 3372139,
+          "rebuilt_rows": 3372139,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "note": "multi-GiB sources were not fully parsed by the inventory (central directory only)",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2014": {
+          "previous_rows": 2192151,
+          "rebuilt_rows": 2192151,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "note": "multi-GiB sources were not fully parsed by the inventory (central directory only)",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2016": {
+          "previous_rows": 20454642,
+          "rebuilt_rows": 20454642,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "note": "multi-GiB sources were not fully parsed by the inventory (central directory only)",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2018": {
+          "previous_rows": 21730731,
+          "rebuilt_rows": 21730731,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "note": "multi-GiB sources were not fully parsed by the inventory (central directory only)",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2020": {
+          "previous_rows": 69377425,
+          "rebuilt_rows": 69377425,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "note": "multi-GiB sources were not fully parsed by the inventory (central directory only)",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2022": {
+          "previous_rows": 63885802,
+          "rebuilt_rows": 63885802,
+          "delta": 0,
+          "inventory_verdict": "rows-changed",
+          "note": "multi-GiB sources were not fully parsed by the inventory (central directory only)",
+          "check": "must-differ-or-documented",
+          "status": "UNEXPECTED-NO-CHANGE"
+        },
+        "2024": {
+          "previous_rows": 58210203,
+          "rebuilt_rows": 58210157,
+          "delta": -46,
+          "inventory_verdict": "changed-content-likely",
+          "note": "multi-GiB sources were not fully parsed by the inventory (central directory only)",
+          "check": "must-differ-or-documented",
+          "status": "ok"
+        },
+        "2026": {
+          "previous_rows": 36691128,
+          "rebuilt_rows": 40197218,
+          "delta": 3506090,
+          "inventory_verdict": "rows-changed",
+          "note": "multi-GiB sources were not fully parsed by the inventory (central directory only)",
+          "check": "must-differ-or-documented",
+          "status": "ok"
+        }
+      }
+    },
+    "operating_expenditures": {
+      "schema_unchanged": true,
+      "previous_total": 19858782,
+      "rebuilt_total": 20066697,
+      "cycles": {
+        "2004": {
+          "previous_rows": 954706,
+          "rebuilt_rows": 954706,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2006": {
+          "previous_rows": 1104753,
+          "rebuilt_rows": 1104753,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2008": {
+          "previous_rows": 1639878,
+          "rebuilt_rows": 1639878,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2010": {
+          "previous_rows": 1339329,
+          "rebuilt_rows": 1339329,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2012": {
+          "previous_rows": 1656089,
+          "rebuilt_rows": 1656089,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2014": {
+          "previous_rows": 1351071,
+          "rebuilt_rows": 1351071,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2016": {
+          "previous_rows": 1744187,
+          "rebuilt_rows": 1744187,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2018": {
+          "previous_rows": 1800080,
+          "rebuilt_rows": 1800080,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2020": {
+          "previous_rows": 2310524,
+          "rebuilt_rows": 2310524,
+          "delta": 0,
+          "inventory_verdict": "probably-unchanged",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2022": {
+          "previous_rows": 1962279,
+          "rebuilt_rows": 1962279,
+          "delta": 0,
+          "inventory_verdict": "packaging-only",
+          "check": "must-match",
+          "status": "ok"
+        },
+        "2024": {
+          "previous_rows": 2249912,
+          "rebuilt_rows": 2249934,
+          "delta": 22,
+          "inventory_verdict": "rows-changed",
+          "inventory_parsed_records": 2249934,
+          "check": "must-equal-inventory-parse",
+          "status": "ok"
+        },
+        "2026": {
+          "previous_rows": 1745974,
+          "rebuilt_rows": 1953867,
+          "delta": 207893,
+          "inventory_verdict": "rows-changed",
+          "inventory_parsed_records": 1938795,
+          "check": "must-equal-inventory-parse",
+          "status": "DIFFERS-FROM-INVENTORY-PARSE"
+        }
+      }
+    }
+  }
+}
